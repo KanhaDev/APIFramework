@@ -26,5 +26,9 @@ public class TestDataBuild {
 		place.setLanguage(language);
 		return place;
 	}
+	
+	public String deletePlacePayload(String placeId) {
+		return "{\"place_id\":\""+placeId+"\"}";
+	}
 
 }

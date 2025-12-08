@@ -9,6 +9,8 @@ import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.RequestLoggingFilter;
 import io.restassured.filter.log.ResponseLoggingFilter;
 import io.restassured.http.ContentType;
+import io.restassured.path.json.JsonPath;
+import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
 public class Utils {
@@ -38,6 +40,18 @@ public class Utils {
 		prop.load(fis);
 		String value = prop.getProperty(key).toString();
 		return value;
+	}
+	
+	public String getJsonPathValue(Response response, String key) {
+		String res = response.asString();
+		JsonPath js = new JsonPath(res);
+		String value = js.get(key).toString();
+		return value;
+	}
+	public String apiResource(String resource) {
+		// Creating enum class object with the value resource
+		APIResources apiRes = APIResources.valueOf(resource);
+		return apiRes.getResource();
 	}
 
 }

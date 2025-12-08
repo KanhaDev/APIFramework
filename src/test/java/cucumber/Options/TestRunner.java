@@ -2,6 +2,8 @@ package cucumber.Options;
 
 import org.junit.runner.RunWith;
 
+//Below one are Deprecated and will use new version Junit5
+
 import io.cucumber.junit.Cucumber;
 import io.cucumber.junit.CucumberOptions;
 
@@ -11,3 +13,9 @@ import io.cucumber.junit.CucumberOptions;
 public class TestRunner {
 
 }
+
+//@Suite
+//public class TestRunner{
+//	
+//}
+
