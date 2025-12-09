@@ -9,7 +9,7 @@ import io.cucumber.junit.CucumberOptions;
 
 @RunWith(Cucumber.class)
 //Deprecated in JUnit 5 we are using JUnit4 just for learning
-@CucumberOptions(features= "src/test/java/features",glue= {"stepDefinitions"})
+@CucumberOptions(features= "src/test/java/features",plugin="json:target/jsonReport/cucumber-report.json",glue= {"stepDefinitions"})
 public class TestRunner {
 
 }

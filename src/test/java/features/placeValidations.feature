@@ -1,7 +1,8 @@
 Feature: Validating Place API's
 # Tagging is the one of the important feature in Cucumber to execute specific test cases
+#We can have multiple tags in any scenario
 
-  @AddPlace
+  @AddPlace @Regression
   Scenario Outline: Verify if place is being added using AddPlaceAPI
     Given Add place payload with "<name>" , "<language>" and "<address>"
     When user calls "AddPlaceAPI" with "post" http request
@@ -15,7 +16,7 @@ Feature: Validating Place API's
       | Kailash bhawan | French   | Akandakeshari |
     # | Abhishekwa     | English  | Rafiganj University |
 
-  @DeletePlace
+  @DeletePlace @Regression
   Scenario: Verify if delete place API is working
     Given Delete Place API Payload
     When user calls "DeletePlaceAPI" with "post" http request
